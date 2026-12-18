@@ -1,1 +1,3 @@
 scholarly>=1.7.11
+# scholarly imports bibtexparser 1.x APIs that were removed in 2.0
+bibtexparser>=1.4,<2

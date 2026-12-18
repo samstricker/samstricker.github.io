@@ -10,9 +10,13 @@ Sources
 
 Merge rules
 -----------
-* Papers are matched by DOI or by normalised title.
+* Papers are matched by OpenAlex id, DOI or normalised title.
 * Existing entries keep every field you edited by hand; only empty fields are
   filled in, and the citation count is refreshed.
+* Published beats preprint: when an entry is a preprint and a source reports the
+  peer-reviewed version (journal or conference), the entry switches to it
+  (DOI, link, venue, type, date). The preprint stays as a secondary link
+  ("preprint_doi" / "preprint_url").
 * Set "locked": true on an entry to stop the sync touching it at all
   (except the citation count). Set "hidden": true to hide it on the site.
 
@@ -79,6 +83,30 @@ def get_json(url: str) -> dict:
 
 
 # ---------------------------------------------------------------- OpenAlex
+def _is_repository(loc: dict) -> bool:
+    src = (loc or {}).get("source") or {}
+    name = (src.get("display_name") or "").lower()
+    return src.get("type") == "repository" or (loc or {}).get("version") == "submittedVersion" or infer_type(name) == "preprint"
+
+
+def published_location(work: dict) -> dict:
+    """The journal/conference location if there is one, else the primary one."""
+    primary = work.get("primary_location") or {}
+    if primary.get("source") and not _is_repository(primary):
+        return primary
+    for loc in work.get("locations") or []:
+        if loc.get("source") and not _is_repository(loc):
+            return loc
+    return primary
+
+
+def preprint_location(work: dict) -> dict | None:
+    for loc in [work.get("primary_location") or {}] + (work.get("locations") or []):
+        if loc.get("source") and _is_repository(loc):
+            return loc
+    return None
+
+
 def from_openalex() -> list[dict]:
     if not ORCID:
         return []
@@ -91,15 +119,16 @@ def from_openalex() -> list[dict]:
 
     out = []
     for w in data.get("results", []):
-        loc = w.get("primary_location") or {}
+        loc = published_location(w)
         src = loc.get("source") or {}
+        pre = preprint_location(w)
         venue = clean(src.get("display_name"))
         abstract = ""
         inv = w.get("abstract_inverted_index")
         if inv:
             words = sorted((pos, word) for word, positions in inv.items() for pos in positions)
             abstract = " ".join(word for _, word in words)
-        doi = norm_doi(w.get("doi"))
+        doi = norm_doi(loc.get("doi") or w.get("doi"))
         out.append(
             {
                 "title": clean(w.get("title") or w.get("display_name")),
@@ -114,6 +143,8 @@ def from_openalex() -> list[dict]:
                 "citations": w.get("cited_by_count") or 0,
                 "openalex_id": w.get("id", ""),
                 "source": "openalex",
+                "preprint_doi": norm_doi(pre.get("doi")) if pre and pre is not loc else "",
+                "preprint_url": (pre.get("landing_page_url") or "") if pre and pre is not loc else "",
             }
         )
     print(f"OpenAlex: {len(out)} works for ORCID {ORCID}")
@@ -127,8 +158,8 @@ def from_scholar(known_titles: set[str]) -> list[dict]:
         return []
     try:
         from scholarly import ProxyGenerator, scholarly  # type: ignore
-    except ImportError:
-        print("::warning::scholarly is not installed; skipping Google Scholar")
+    except Exception as exc:  # noqa: BLE001  (ImportError or a broken dependency)
+        print(f"::warning::scholarly could not be loaded ({exc}); skipping Google Scholar")
         return []
 
     try:
@@ -182,18 +213,52 @@ def from_scholar(known_titles: set[str]) -> list[dict]:
 
 
 # ---------------------------------------------------------------- merge
-FILLABLE = ("authors", "venue", "year", "date", "abstract", "doi", "url", "scholar_id", "openalex_id")
+FILLABLE = ("authors", "venue", "year", "date", "abstract", "doi", "url", "scholar_id", "openalex_id",
+            "preprint_doi", "preprint_url")
+
+
+PUBLISHED_FIELDS = ("doi", "url", "venue", "type", "date", "year")
+
+
+def upgrade_to_published(match: dict, item: dict) -> bool:
+    """Replace a preprint entry's publication details with the peer-reviewed version."""
+    if match.get("locked") or match.get("type") != "preprint":
+        return False
+    if item.get("type") not in ("journal", "conference") or not item.get("venue"):
+        return False
+    if norm_doi(item.get("doi")) == norm_doi(match.get("doi")) and item.get("doi"):
+        return False
+    if not item.get("doi") and not item.get("url"):
+        return False
+    old_doi, old_url = match.get("doi", ""), match.get("url", "")
+    for key in PUBLISHED_FIELDS:
+        if item.get(key):
+            match[key] = item[key]
+    if item.get("doi"):
+        match["url"] = f"https://doi.org/{item['doi']}"
+    match.setdefault("preprint_doi", old_doi)
+    match.setdefault("preprint_url", old_url)
+    print(f"  ↑ now the published version: {match.get('title', '')[:70]} ({match.get('venue')})")
+    return True
 
 
 def merge(existing: list[dict], incoming: list[dict]) -> tuple[list[dict], list[str], int]:
     by_doi = {norm_doi(p.get("doi")): p for p in existing if p.get("doi")}
+    for p in existing:  # a paper is also known by its preprint DOI
+        if p.get("preprint_doi"):
+            by_doi.setdefault(norm_doi(p["preprint_doi"]), p)
+    by_oa = {p.get("openalex_id"): p for p in existing if p.get("openalex_id")}
     by_title = {norm_title(p.get("title", "")): p for p in existing}
     added, updated = [], 0
 
+    # Handle published records before preprints, so a new paper is added as the published version.
+    incoming = sorted(incoming, key=lambda i: i.get("type") == "preprint")
     for item in incoming:
         if not item.get("title"):
             continue
-        match = by_doi.get(item["doi"]) if item.get("doi") else None
+        match = by_oa.get(item.get("openalex_id")) if item.get("openalex_id") else None
+        match = match or (by_doi.get(item["doi"]) if item.get("doi") else None)
+        match = match or (by_doi.get(item["preprint_doi"]) if item.get("preprint_doi") else None)
         match = match or by_title.get(norm_title(item["title"]))
 
         if match is None:
@@ -212,6 +277,8 @@ def merge(existing: list[dict], incoming: list[dict]) -> tuple[list[dict], list[
         cites = item.get("citations") or 0
         if cites > (match.get("citations") or 0):
             match["citations"] = cites
+        if upgrade_to_published(match, item) and match.get("doi"):
+            by_doi[norm_doi(match["doi"])] = match
         if not match.get("locked"):
             for key in FILLABLE:
                 if not match.get(key) and item.get(key):
