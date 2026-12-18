@@ -1,233 +1,343 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>About — Sam Stricker</title>
-    <meta name="description" content="About Sam Stricker">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>About — Sam Stricker</title>
+    <meta name="description"
+        content="About Sam Stricker: PhD researcher at Imperial College London developing human-in-the-loop machine learning for biopharmaceutical and chemical processes. Formerly ETH Zurich and DataHow AG.">
+    <meta name="theme-color" content="#0b1713">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>document.documentElement.classList.add('js')</script>
+    <script src="assets/js/site.js" defer></script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="site-header">
         <div class="container header-inner">
-            <a href="index.html" class="logo">Sam Stricker</a>
-
-            <nav id="main-nav" class="main-nav" role="navigation" aria-label="Main Navigation">
+            <a href="index.html" class="brand" aria-label="Sam Stricker, home">
+                <span class="brand-mark" aria-hidden="true"><small>28</small>S</span>
+                <span>Sam Stricker</span>
+            </a>
+            <nav id="main-nav" class="main-nav" aria-label="Main">
                 <ul>
                     <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="news.html">News</a></li>
+                    <li><a href="about.html" aria-current="page">About</a></li>
                     <li><a href="publications.html">Publications</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="blog.html">Blog</a></li>
                 </ul>
             </nav>
-
-            <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+            <a class="btn btn-accent btn-sm header-cta" href="index.html#contact">Get in touch</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"
+                aria-label="Open menu">
+                <svg class="icon icon-open" aria-hidden="true">
+                    <use href="assets/icons.svg#menu"></use>
+                </svg>
+                <svg class="icon icon-close" aria-hidden="true">
+                    <use href="assets/icons.svg#close"></use>
+                </svg>
+            </button>
         </div>
     </header>
 
-    <main class="page-section">
-        <div class="container">
-            <h2>About Me</h2>
+    <main id="main">
+        <section class="page-hero on-dark">
+            <div class="hero-art" aria-hidden="true"><svg class="art art-mol" viewBox="47 -18 175 242">
+                    <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                            d="M100.0 60.0 134.6 80.0M134.6 80.0 134.6 120.0M134.6 120.0 100.0 140.0M100.0 140.0 65.4 120.0M65.4 120.0 65.4 80.0M65.4 80.0 100.0 60.0M103.2 68.8 125.4 81.6M125.4 118.4 103.2 131.2M71.4 112.8 71.4 87.2M100.0 60.0 100.0 20.0M101.5 22.6 136.1 2.6M98.5 17.4 133.1 -2.6M100.0 140.0 100.0 180.0M134.6 120.0 169.3 140.0M169.3 140.0 203.9 120.0" />
+                    </g>
+                    <g font-family="Space Grotesk, sans-serif" font-size="17" font-weight="600" fill="currentColor"
+                        text-anchor="middle" dominant-baseline="central" stroke="#0b1713" stroke-width="7"
+                        paint-order="stroke"><text x="134.6" y="0.0">O</text><text x="100.0" y="180.0">OH</text><text
+                            x="169.3" y="140.0">O</text></g><text x="135" y="216" text-anchor="middle"
+                        font-family="Space Grotesk, sans-serif" font-size="12" letter-spacing="2" fill="currentColor"
+                        opacity=".8">VANILLIN</text>
+                </svg><svg class="art art-reactor" viewBox="0 0 240 288">
+                    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="104" y="6" width="32" height="22" rx="4" />
+                        <path d="M120 28v168" />
+                        <path d="M50 52v138q0 40 40 40h60q40 0 40-40V52" />
+                        <path d="M40 52h160" />
+                        <path d="M38 110v80q0 52 52 52h60q52 0 52-52v-80" stroke-dasharray="5 6" opacity=".7" />
+                        <path d="M60 90v110M180 90v110" opacity=".7" />
+                        <path d="M50 84q10-6 20 0t20 0 20 0 20 0 20 0 20 0 20 0" opacity=".8" />
+                        <path d="M96 196h48" />
+                        <rect x="92" y="188" width="10" height="16" rx="1" />
+                        <rect x="138" y="188" width="10" height="16" rx="1" />
+                        <path d="M100 140h40" />
+                        <rect x="96" y="133" width="8" height="14" rx="1" />
+                        <rect x="136" y="133" width="8" height="14" rx="1" />
+                        <path d="M74 52V30H14" />
+                        <g transform="translate(74 46) rotate(90)">
+                            <path d="M0 0l-8-4v8z" fill="currentColor" stroke="none" />
+                        </g>
+                        <path d="M120 230v26h70" />
+                        <g transform="translate(196 256) rotate(0)">
+                            <path d="M0 0l-8-4v8z" fill="currentColor" stroke="none" />
+                        </g>
+                        <path d="M202 210h24" />
+                        <g transform="translate(204 210) rotate(180)">
+                            <path d="M0 0l-8-4v8z" fill="currentColor" stroke="none" />
+                        </g>
+                        <path d="M202 124h24" />
+                        <g transform="translate(232 124) rotate(0)">
+                            <path d="M0 0l-8-4v8z" fill="currentColor" stroke="none" />
+                        </g>
+                    </g><text x="120" y="280" text-anchor="middle" font-family="Space Grotesk, sans-serif"
+                        font-size="12" letter-spacing="2" fill="currentColor" opacity=".8">STIRRED TANK REACTOR</text>
+                </svg></div><!-- /hero-art -->
+            <div class="container">
+                <span class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>About me</span>
+                <h1 class="reveal" style="--delay:80ms">Hi, I'm Sam.</h1>
+                <p class="reveal" style="--delay:160ms">Swiss chemist building machine learning that works with experts,
+                    not around them.</p>
+            </div>
+        </section>
 
-            <div class="intro-section card">
-                <div class="intro-image">
-                    <img src="img/profil.jpg" alt="Sam Stricker">
+        <section class="section">
+            <div class="container about-grid">
+                <div class="about-photo reveal">
+                    <img src="img/profile.jpg" alt="Portrait of Sam Stricker" width="796" height="1000" loading="lazy">
                 </div>
-                <div class="intro-text">
-                    <p>I'm a Swiss PhD student in Chemical Engineering at Imperial College London in the groups of
-                        Mehmet Mercangöz and Antonio Del Rio Chanona, where I investigate the integration of artificial
-                        intelligence and digital twins to enhance manufacturing and laboratory operations. I earned a
-                        Master of Science in Chemistry from ETH Zurich, focusing on renewable energy technologies,
-                        electrochemistry for energy storage and conversion, machine learning, and hybrid modeling. My
-                        master's thesis, supervised by Prof. Dr. G. G. Gosálbez and Dr. A. Butté, addressed optimal
-                        design of experiments for bioprocesses using hybrid models. Professionally, I worked as an
-                        Algorithm Research Associate at DataHow AG, advancing methods for uncertainty estimation and
-                        experimental optimization in bioprocess development.</p>
-                    <div class="logos-section">
-                        <div class="logo-item">
+                <div>
+                    <div class="prose reveal">
+                        <p class="lead">I'm a PhD researcher in Chemical Engineering at Imperial College London,
+                            developing human-in-the-loop machine learning algorithms for biopharmaceutical and chemical
+                            processes.</p>
+                        <p>Algorithms such as Bayesian optimisation and reinforcement learning are powerful, but they
+                            can't see everything an experienced scientist knows: what is feasible, what will scale up,
+                            what is safe and what regulators expect. Much of that knowledge is hard to write down as an
+                            equation. So instead of replacing it, my methods make the algorithm's trade-offs visible and
+                            let experts guide it, whether we are planning experiments, optimising a process or
+                            controlling it in operation.</p>
+                        <p>Keeping people in the loop also keeps decisions interpretable and traceable. That matters in
+                            biopharma, where process development follows Quality by Design and every choice has to be
+                            justified, and it builds the trust needed for these tools to be used in practice.</p>
+                        <p>I'm part of the groups of Mehmet Mercangöz and Antonio Del Rio Chanona. Before Imperial, I
+                            earned a Master of Science in Chemistry from ETH Zurich, focusing on electrochemistry,
+                            machine learning and hybrid modelling. My master's thesis, supervised by Prof. Dr. G. G.
+                            Gosálbez and Dr. A. Butté, addressed optimal design of experiments for bioprocesses using
+                            hybrid models. I then worked as an Algorithm Research Associate at DataHow AG on uncertainty
+                            estimation and experimental optimisation in bioprocess development.</p>
+                    </div>
+                    <dl class="facts reveal">
+                        <div class="fact">
+                            <dt>Currently</dt>
+                            <dd>PhD, Imperial College London</dd>
+                        </div>
+                        <div class="fact">
+                            <dt>Focus</dt>
+                            <dd>Human-in-the-loop ML</dd>
+                        </div>
+                        <div class="fact">
+                            <dt>Based in</dt>
+                            <dd>London, from Switzerland</dd>
+                        </div>
+                    </dl>
+                    <div class="hero-actions reveal">
+                        <a class="btn btn-primary" href="publications.html">See my publications <svg
+                                class="icon icon-arrow" aria-hidden="true">
+                                <use href="assets/icons.svg#arrow-right"></use>
+                            </svg></a>
+                        <a class="btn btn-outline" href="https://www.linkedin.com/in/strickersam" target="_blank"
+                            rel="noopener noreferrer"><svg class="icon" aria-hidden="true">
+                                <use href="assets/icons.svg#linkedin"></use>
+                            </svg>LinkedIn</a>
+                        <a class="btn btn-outline"
+                            href="https://scholar.google.com/citations?user=uiZAGXYAAAAJ&amp;hl=en" target="_blank"
+                            rel="noopener noreferrer"><svg class="icon" aria-hidden="true">
+                                <use href="assets/icons.svg#cap"></use>
+                            </svg>Google Scholar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-hex" aria-labelledby="skills-title">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div>
+                        <span class="kicker">Expertise</span>
+                        <h2 id="skills-title">Core competencies</h2>
+                    </div>
+                </div>
+                <div class="skills-grid">
+                    <article class="tile tile-dark reveal">
+                        <span class="tile-icon" aria-hidden="true"><svg class="icon" aria-hidden="true">
+                                <use href="assets/icons.svg#flask"></use>
+                            </svg></span>
+                        <h3>Chemistry</h3>
+                        <ul class="tag-list">
+                            <li class="tag">Electrochemistry</li>
+                            <li class="tag">Bioprocess chemistry</li>
+                            <li class="tag">Energy storage &amp; conversion</li>
+                            <li class="tag">Digital chemistry</li>
+                        </ul>
+                    </article>
+                    <article class="tile reveal" style="--delay:80ms">
+                        <span class="tile-icon" aria-hidden="true"><svg class="icon" aria-hidden="true">
+                                <use href="assets/icons.svg#layers"></use>
+                            </svg></span>
+                        <h3>Machine learning</h3>
+                        <ul class="tag-list">
+                            <li class="tag">Human-in-the-loop ML</li>
+                            <li class="tag">Bayesian optimisation</li>
+                            <li class="tag">Reinforcement learning</li>
+                            <li class="tag">Uncertainty estimation</li>
+                        </ul>
+                    </article>
+                    <article class="tile reveal" style="--delay:160ms">
+                        <span class="tile-icon" aria-hidden="true"><svg class="icon" aria-hidden="true">
+                                <use href="assets/icons.svg#activity"></use>
+                            </svg></span>
+                        <h3>Process modelling &amp; control</h3>
+                        <ul class="tag-list">
+                            <li class="tag">Hybrid modelling</li>
+                            <li class="tag">Process optimisation</li>
+                            <li class="tag">Process control</li>
+                            <li class="tag">Design of experiments</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="exp-title">
+            <!-- mol --><svg class="art section-mol wide-only" viewBox="-2 42 244 162"
+                style="width:190px;top:42%;left:3%">
+                <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M120.0 100.0 85.4 120.0M85.4 120.0 50.7 100.0M53.7 100.0 53.7 60.0M47.7 100.0 47.7 60.0M50.7 100.0 16.1 120.0M120.0 100.0 154.6 120.0M154.6 120.0 189.3 100.0M192.3 100.0 192.3 60.0M186.3 100.0 186.3 60.0M189.3 100.0 223.9 120.0M120.0 100.0 120.0 60.0M120.0 100.0 120.0 140.0M118.5 137.4 83.9 157.4M121.5 142.6 86.9 162.6M120.0 140.0 154.6 160.0" />
+                </g>
+                <g font-family="Space Grotesk, sans-serif" font-size="17" font-weight="600" fill="currentColor"
+                    text-anchor="middle" dominant-baseline="central" stroke="#f6f5f1" stroke-width="7"
+                    paint-order="stroke"><text x="50.7" y="60.0">O</text><text x="16.1" y="120.0">HO</text><text
+                        x="189.3" y="60.0">O</text><text x="223.9" y="120.0">OH</text><text x="120.0"
+                        y="60.0">OH</text><text x="85.4" y="160.0">O</text><text x="154.6" y="160.0">OH</text></g><text
+                    x="120" y="196" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12"
+                    letter-spacing="2" fill="currentColor" opacity=".8">CITRIC ACID</text>
+            </svg><!-- /mol -->
+            <div class="container" style="max-width:900px">
+                <div class="section-head reveal">
+                    <div>
+                        <span class="kicker">Journey</span>
+                        <h2 id="exp-title">Experience &amp; education</h2>
+                    </div>
+                </div>
+                <ol class="timeline">
+                    <li class="timeline-item current reveal">
+                        <div class="timeline-card">
+                            <div>
+                                <span class="chip chip-neutral">2025 — Present</span>
+                                <h3>PhD in Chemical Engineering</h3>
+                                <p class="org">Imperial College London, United Kingdom</p>
+                                <p>Human-in-the-loop machine learning for planning, optimising and controlling
+                                    bioprocesses.</p>
+
+                            </div>
                             <a href="https://www.imperial.ac.uk/chemical-engineering/" target="_blank"
-                                rel="noopener noreferrer">
-                                <img src="img/AISL_logo.png" alt="Autonomous Industrial Systems Lab">
-                            </a>
+                                rel="noopener noreferrer"><img class="logo"
+                                    src="img/Dep_Chem_Eng_sub_brand_large_RGB_black.png" alt="Imperial College London"
+                                    loading="lazy"></a>
                         </div>
-                        <div class="logo-item">
-                            <a href="https://www.optimlpse.co.uk" target="_blank" rel="noopener noreferrer">
-                                <img src="img/OptiML_landscape.png" alt="OptiML PSE">
-                            </a>
+                    </li>
+                    <li class="timeline-item reveal">
+                        <div class="timeline-card">
+                            <div>
+                                <span class="chip chip-neutral">2024 — 2025</span>
+                                <h3>Algorithm Research Associate</h3>
+                                <p class="org">DataHow AG, Switzerland</p>
+                                <p>Advanced methods for uncertainty estimation and experimental optimisation in
+                                    bioprocess development, working on algorithms and hybrid modelling approaches.</p>
+
+                            </div>
+                            <a href="https://www.datahow.ch/" target="_blank" rel="noopener noreferrer"><img
+                                    class="logo" src="img/DataHowLogo.png" alt="DataHow AG" loading="lazy"></a>
                         </div>
-                        <div class="logo-item">
-                            <a href="https://sargentcentre.org" target="_blank" rel="noopener noreferrer">
-                                <img src="img/Sargent-Centre-Logo.png"
-                                    alt="Sargent Centre for Process Systems Engineering">
-                            </a>
+                    </li>
+                    <li class="timeline-item reveal">
+                        <div class="timeline-card">
+                            <div>
+                                <span class="chip chip-neutral">2023 — 2024</span>
+                                <h3>MSc in Chemistry</h3>
+                                <p class="org">ETH Zurich, Switzerland</p>
+
+                                <ul class="tag-list">
+                                    <li class="tag">Introduction to Machine Learning</li>
+                                    <li class="tag">Chemometrics &amp; ML</li>
+                                    <li class="tag">Bio-molecular simulation</li>
+                                    <li class="tag">Digital Chemistry</li>
+                                </ul>
+                            </div>
+                            <a href="https://chab.ethz.ch/en/" target="_blank" rel="noopener noreferrer"><img
+                                    class="logo" src="img/eth_logo.png" alt="ETH Zurich" loading="lazy"></a>
                         </div>
-                    </div>
+                    </li>
+                    <li class="timeline-item reveal">
+                        <div class="timeline-card">
+                            <div>
+                                <span class="chip chip-neutral">2018 — 2023</span>
+                                <h3>BSc in Chemistry</h3>
+                                <p class="org">ETH Zurich, Switzerland</p>
 
+                                <ul class="tag-list">
+                                    <li class="tag">Algorithms &amp; Programming in C++</li>
+                                    <li class="tag">Electrochemical energy conversion &amp; storage</li>
+                                </ul>
+                            </div>
+                            <a href="https://chab.ethz.ch/en/" target="_blank" rel="noopener noreferrer"><img
+                                    class="logo" src="img/eth_logo.png" alt="ETH Zurich" loading="lazy"></a>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="section-tight section-alt" aria-label="Research groups">
+            <div class="container">
+                <p class="logo-strip-label">Research groups &amp; centres</p>
+                <div class="logo-strip">
+                    <a href="https://www.imperial.ac.uk/chemical-engineering/" target="_blank"
+                        rel="noopener noreferrer"><img src="img/AISL_logo.png" alt="Autonomous Industrial Systems Lab"
+                            loading="lazy"></a>
+                    <a href="https://www.optimlpse.co.uk" target="_blank" rel="noopener noreferrer"><img
+                            src="img/OptiML_landscape.png" alt="OptiML PSE" loading="lazy"></a>
+                    <a href="https://sargentcentre.org" target="_blank" rel="noopener noreferrer"><img
+                            src="img/sargent-centre.webp" alt="Sargent Centre for Process Systems Engineering"
+                            loading="lazy"></a>
                 </div>
             </div>
-
-            <div class="social-cards">
-                <div class="card social-card">
-                    <a href="https://www.linkedin.com/in/strickersam/" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-linkedin"></i>
-                        <h3>LinkedIn</h3>
-                    </a>
-                </div>
-                <div class="card social-card">
-                    <a href="https://orcid.org/0009-0008-2261-8430" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-orcid"></i>
-                        <h3>ORCID</h3>
-                    </a>
-                </div>
-                <div class="card social-card">
-                    <a href="https://github.com/samstricker" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-github"></i>
-                        <h3>GitHub</h3>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Core Competencies -->
-            <h3>Core Competencies</h3>
-            <div class="cards-grid">
-                <div class="card">
-                    <h3>AI & Digital Twins</h3>
-                    <ul>
-                        <li>Machine learning algorithms</li>
-                        <li>Digital twin development</li>
-                        <li>Process optimization</li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <h3>Chemical Engineering</h3>
-                    <ul>
-                        <li>Bioprocess design</li>
-                        <li>Renewable energy technologies</li>
-                        <li>Electrochemistry</li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <h3>Modeling & Optimization</h3>
-                    <ul>
-                        <li>Hybrid modeling</li>
-                        <li>Bayesian Optimization</li>
-                        <li>Uncertainty estimation</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Professional Experience -->
-            <h3>Professional Experience</h3>
-            <div class="card card-with-logo">
-                <div class="card-content">
-                    <div class="card-header">
-                        <p class="card-date">2024 — 2025</p>
-                        <h3 style="margin-top: 0; margin-bottom: 0;">Algorithm Research Associate</h3>
-                    </div>
-                    <p class="card-subtitle">DataHow AG</p>
-                    <p>Advanced methods for uncertainty estimation and experimental optimization in bioprocess
-                        development,
-                        working on cutting-edge algorithms and hybrid modeling approaches.</p>
-                </div>
-                <div class="card-logo">
-                    <a href="https://www.datahow.ch/" target="_blank" rel="noopener noreferrer">
-                        <img src="img/DataHowLogo.png" alt="DataHow AG">
-                    </a>
-                </div>
-            </div>
-
-            <!-- Education -->
-            <h3>Education</h3>
-            <div class="cards-grid">
-                <div class="card">
-                    <div class="card-header">
-                        <p class="card-date">2025 — Present</p>
-                        <br>
-                        <h3>PhD in Chemical Engineering</h3>
-                    </div>
-                    <p class="card-subtitle">Imperial College London, United Kingdom</p>
-                    <li>Integration of AI and Digital Twins in Manufacturing</li>
-                    <div class="card-institution-logo">
-                        <a href="https://www.imperial.ac.uk/chemical-engineering/" target="_blank"
-                            rel="noopener noreferrer">
-                            <img src="img/Dep_Chem_Eng_sub_brand_large_RGB_black.png" alt="Imperial College London">
-                        </a>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-header">
-                        <br>
-                        <h3>Master of Science in Chemistry</h3>
-                        <p class="card-date">2023 — 2024</p>
-                    </div>
-                    <p class="card-subtitle">ETH Zurich, Switzerland</p>
-                    <li>Introduction to Machine Learning</li>
-                    <li>Chemometrics and Machine Learning</li>
-                    <li>Classical Simulation of Bio-Molecular Systems</li>
-                    <li>Digital Chemistry</li>
-                    <div class="card-institution-logo">
-                        <a href="https://chab.ethz.ch/en/" target="_blank" rel="noopener noreferrer">
-                            <img src="img/eth_logo.png" alt="ETH Zurich">
-                        </a>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-header">
-                        <br>
-                        <h3>Bachelor of Science in Chemistry</h3>
-                        <p class="card-date">2018 — 2023</p>
-                    </div>
-                    <p class="card-subtitle">ETH Zurich, Switzerland</p>
-                    <li>Algorithms & Programming in C++</li>
-                    <li>Electrochemical Energy Conversion and Storage Technologies</li>
-                    <div class="card-institution-logo">
-                        <a href="https://chab.ethz.ch/en/" target="_blank" rel="noopener noreferrer">
-                            <img src="img/eth_logo.png" alt="ETH Zurich">
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-
-
-
-        </div>
+        </section>
     </main>
 
     <footer class="site-footer">
-        <p>&copy; 2026 Sam Stricker. All rights reserved.</p>
+        <div class="container footer-inner">
+            <a href="index.html" class="brand"><span class="brand-mark"
+                    aria-hidden="true"><small>28</small>S</span><span>Sam Stricker</span></a>
+            <ul class="footer-links">
+                <li><a href="about.html">About</a></li>
+                <li><a href="publications.html">Publications</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="https://www.linkedin.com/in/strickersam" target="_blank"
+                        rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href="https://scholar.google.com/citations?user=uiZAGXYAAAAJ&amp;hl=en" target="_blank"
+                        rel="noopener noreferrer">Google Scholar</a></li>
+                <li><a href="https://github.com/samstricker" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+            <p>&copy; <span data-year>2026</span> Sam Stricker</p>
+        </div>
     </footer>
-
-    <script>
-        (function () {
-            const navToggle = document.querySelector('.nav-toggle');
-            const navList = document.querySelector('.main-nav ul');
-            if (!navToggle || !navList) return;
-            function updateNavDisplay() {
-                if (window.innerWidth > 700) {
-                    navList.style.display = '';
-                    navList.style.flexDirection = '';
-                    navToggle.setAttribute('aria-expanded', 'false');
-                } else {
-                    const expanded = navToggle.getAttribute('aria-expanded') === 'true';
-                    navList.style.display = expanded ? 'flex' : 'none';
-                    navList.style.flexDirection = 'column';
-                }
-            }
-            navToggle.addEventListener('click', function () {
-                const expanded = this.getAttribute('aria-expanded') === 'true';
-                this.setAttribute('aria-expanded', String(!expanded));
-                updateNavDisplay();
-            });
-            window.addEventListener('resize', updateNavDisplay);
-            updateNavDisplay();
-        })();
-    </script>
 </body>
 
 </html>

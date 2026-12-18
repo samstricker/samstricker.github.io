@@ -1,0 +1,80 @@
+name: Sync publications
+
+# Pulls your papers from Google Scholar (+ OpenAlex via ORCID) into
+# data/publications.json. No API keys needed.
+#
+# Setup (Settings → Secrets and variables → Actions):
+#   Variables:  SCHOLAR_ID  = optional, defaults to uiZAGXYAAAAJ (your profile)
+#               ORCID       = optional, defaults to the iD on the site
+
+on:
+  schedule: # every Monday 07:00 UK time (see the gate job)
+    - cron: "0 6 * * 1"
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-data
+  cancel-in-progress: false
+
+jobs:
+  # GitHub's schedule only knows UTC. Two triggers (06:00 and 07:00 UTC) cover
+  # summer and winter time; this job lets through only the one that is 07:00 in London.
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - id: check
+        env:
+          EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          zone=$(TZ=Europe/London date +%Z)
+          go=false
+          if [ "$EVENT" != "schedule" ]; then go=true
+          elif [ "$zone" = "BST" ] && [ "$CRON" = "0 6 * * 1" ]; then go=true
+          elif [ "$zone" = "GMT" ] && [ "$CRON" = "0 7 * * 1" ]; then go=true
+          fi
+          echo "London time zone: $zone, trigger: ${CRON:-manual}, run: $go"
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+
+  sync:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Fetch publications
+        id: sync
+        env:
+          SCHOLAR_ID: ${{ vars.SCHOLAR_ID || 'uiZAGXYAAAAJ' }}
+          ORCID: ${{ vars.ORCID || '0009-0008-2261-8430' }}
+        run: python scripts/sync_publications.py
+
+      - name: Validate JSON
+        run: python -c "import json; json.load(open('data/publications.json'))"
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- data/; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/publications.json
+          git commit -m "chore: sync publications (${{ steps.sync.outputs.added || 0 }} new)"
+          git pull --rebase
+          git push

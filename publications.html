@@ -1,257 +1,94 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Publications — Sam Stricker</title>
-    <meta name="description" content="Publications by Sam Stricker">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="style.css">
+    <title>Publications — Sam Stricker</title>
+    <meta name="description" content="Publications by Sam Stricker: Bayesian optimisation, design of experiments and digital twins for bioprocess development.">
+    <meta name="theme-color" content="#0b1713">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>document.documentElement.classList.add('js')</script>
+    <script src="assets/js/site.js" defer></script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="site-header">
         <div class="container header-inner">
-            <a href="index.html" class="logo">Sam Stricker</a>
-
-            <nav id="main-nav" class="main-nav" role="navigation" aria-label="Main Navigation">
+            <a href="index.html" class="brand" aria-label="Sam Stricker, home">
+                <span class="brand-mark" aria-hidden="true"><small>28</small>S</span>
+                <span>Sam Stricker</span>
+            </a>
+            <nav id="main-nav" class="main-nav" aria-label="Main">
                 <ul>
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>
-                    <li><a href="news.html">News</a></li>
-                    <li><a href="publications.html">Publications</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="publications.html" aria-current="page">Publications</a></li>
+                    <li><a href="blog.html">Blog</a></li>
                 </ul>
             </nav>
-
-            <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+            <a class="btn btn-accent btn-sm header-cta" href="index.html#contact">Get in touch</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+                <svg class="icon icon-open" aria-hidden="true"><use href="assets/icons.svg#menu"></use></svg>
+                <svg class="icon icon-close" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg>
+            </button>
         </div>
     </header>
 
-    <main class="page-section">
-        <div class="container">
-            <h2>Publications</h2>
-
-            <h3>Journal Papers</h3>
-            <div id="publications-container">
-                <!-- Publications will be populated from CSV -->
+    <main id="main">
+        <section class="page-hero on-dark">
+            <div class="hero-art" aria-hidden="true"><svg class="art art-mol" viewBox="13 42 244 142"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M100.0 60.0 134.6 80.0M134.6 80.0 134.6 120.0M134.6 120.0 100.0 140.0M100.0 140.0 65.4 120.0M65.4 120.0 65.4 80.0M65.4 80.0 100.0 60.0M103.2 68.8 125.4 81.6M125.4 118.4 103.2 131.2M71.4 112.8 71.4 87.2M134.6 80.0 169.3 60.0M169.3 60.0 203.9 80.0M200.9 80.0 200.9 120.0M206.9 80.0 206.9 120.0M203.9 80.0 238.6 60.0M65.4 120.0 30.7 140.0"/></g><g font-family="Space Grotesk, sans-serif" font-size="17" font-weight="600" fill="currentColor" text-anchor="middle" dominant-baseline="central" stroke="#0b1713" stroke-width="7" paint-order="stroke"><text x="169.3" y="60.0">NH</text><text x="203.9" y="120.0">O</text><text x="30.7" y="140.0">HO</text></g><text x="135" y="176" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" letter-spacing="2" fill="currentColor" opacity=".8">PARACETAMOL</text></svg><svg class="art art-reactor" viewBox="0 0 240 288"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="104" y="6" width="32" height="22" rx="4"/><path d="M120 28v168"/><path d="M50 52v138q0 40 40 40h60q40 0 40-40V52"/><path d="M40 52h160"/><path d="M38 110v80q0 52 52 52h60q52 0 52-52v-80" stroke-dasharray="5 6" opacity=".7"/><path d="M60 90v110M180 90v110" opacity=".7"/><path d="M50 84q10-6 20 0t20 0 20 0 20 0 20 0 20 0 20 0" opacity=".8"/><path d="M96 196h48"/><rect x="92" y="188" width="10" height="16" rx="1"/><rect x="138" y="188" width="10" height="16" rx="1"/><path d="M100 140h40"/><rect x="96" y="133" width="8" height="14" rx="1"/><rect x="136" y="133" width="8" height="14" rx="1"/><path d="M74 52V30H14"/><g transform="translate(74 46) rotate(90)"><path d="M0 0l-8-4v8z" fill="currentColor" stroke="none"/></g><path d="M120 230v26h70"/><g transform="translate(196 256) rotate(0)"><path d="M0 0l-8-4v8z" fill="currentColor" stroke="none"/></g><path d="M202 210h24"/><g transform="translate(204 210) rotate(180)"><path d="M0 0l-8-4v8z" fill="currentColor" stroke="none"/></g><path d="M202 124h24"/><g transform="translate(232 124) rotate(0)"><path d="M0 0l-8-4v8z" fill="currentColor" stroke="none"/></g><path d="M84 222h72" stroke-dasharray="2 6"/><circle cx="90" cy="170" r="3"/><circle cx="104" cy="158" r="2.5"/><circle cx="150" cy="176" r="3"/><circle cx="160" cy="150" r="2.5"/><circle cx="80" cy="120" r="2"/><circle cx="146" cy="110" r="3"/><circle cx="110" cy="104" r="2"/><circle cx="170" cy="100" r="2.5"/><circle cx="72" cy="160" r="2.5"/><path d="M226 36h-40v16"/><g transform="translate(186 46) rotate(90)"><path d="M0 0l-8-4v8z" fill="currentColor" stroke="none"/></g></g><text x="120" y="280" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" letter-spacing="2" fill="currentColor" opacity=".8">BIOREACTOR</text></svg></div><!-- /hero-art -->
+            <div class="container">
+                <span class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>Research output</span>
+                <h1 class="reveal" style="--delay:80ms">Publications</h1>
+                <p class="reveal" style="--delay:160ms">Peer-reviewed papers, conference contributions and preprints. This list syncs automatically from Google Scholar and ORCID every week.</p>
+                <p class="reveal" style="--delay:220ms"><a class="btn btn-ghost" href="https://scholar.google.com/citations?user=uiZAGXYAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cap"></use></svg>View on Google Scholar</a></p>
             </div>
+        </section>
 
-            <div id="conference-section" style="display: none;">
-                <h3>Conference Papers</h3>
-                <div id="conference-publications-container">
-                    <!-- Conference papers will be populated from CSV -->
+        <section class="section" style="padding-top:48px">
+            <!-- mol --><svg class="art section-mol" viewBox="-57 2 313 182" style="width:190px;bottom:4px;right:5%"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M100.0 60.0 134.6 80.0M134.6 80.0 134.6 120.0M134.6 120.0 100.0 140.0M100.0 140.0 65.4 120.0M65.4 120.0 65.4 80.0M65.4 80.0 100.0 60.0M103.2 68.8 125.4 81.6M125.4 118.4 103.2 131.2M71.4 112.8 71.4 87.2M134.6 80.0 169.3 60.0M169.3 60.0 169.3 20.0M169.3 60.0 203.9 80.0M200.9 80.0 200.9 120.0M206.9 80.0 206.9 120.0M203.9 80.0 238.6 60.0M65.4 120.0 30.7 140.0M30.7 140.0 -3.9 120.0M-3.9 120.0 -38.6 140.0M-3.9 120.0 -3.9 80.0"/></g><g font-family="Space Grotesk, sans-serif" font-size="17" font-weight="600" fill="currentColor" text-anchor="middle" dominant-baseline="central" stroke="#f6f5f1" stroke-width="7" paint-order="stroke"><text x="203.9" y="120.0">O</text><text x="238.6" y="60.0">OH</text></g><text x="100" y="176" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" letter-spacing="2" fill="currentColor" opacity=".8">IBUPROFEN</text></svg><!-- /mol -->
+            <div class="container">
+                <div class="toolbar" role="search">
+                    <label class="search">
+                        <span class="sr-only">Search publications</span>
+                        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search"></use></svg>
+                        <input id="pub-search" type="search" placeholder="Search title, author, venue…" autocomplete="off">
+                    </label>
+                    <div id="pub-filters" class="filters" role="group" aria-label="Filter by type">
+                        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+                        <button class="filter-btn" type="button" data-filter="journal" aria-pressed="false">Journal</button>
+                        <button class="filter-btn" type="button" data-filter="conference" aria-pressed="false">Conference</button>
+                        <button class="filter-btn" type="button" data-filter="preprint" aria-pressed="false">Preprint</button>
+                    </div>
+                    <p id="pub-count" class="result-count" aria-live="polite"></p>
+                </div>
+                <div id="pub-list">
+                    <div class="pub-list"><div class="skeleton"></div><div class="skeleton"></div></div>
                 </div>
             </div>
-        </div>
+        </section>
     </main>
 
     <footer class="site-footer">
-        <p>&copy; 2026 Sam Stricker. All rights reserved.</p>
+        <div class="container footer-inner">
+            <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"><small>28</small>S</span><span>Sam Stricker</span></a>
+            <ul class="footer-links">
+                <li><a href="about.html">About</a></li>
+                <li><a href="publications.html">Publications</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="https://www.linkedin.com/in/strickersam" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href="https://scholar.google.com/citations?user=uiZAGXYAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+                <li><a href="https://github.com/samstricker" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+            <p>&copy; <span data-year>2026</span> Sam Stricker</p>
+        </div>
     </footer>
-
-    <script>
-        // CSV Parsing and Card Generation
-        async function loadPublicationsFromCSV() {
-            try {
-                const response = await fetch('data/journal_papers.csv');
-                const csvText = await response.text();
-                const rows = parseCSV(csvText);
-                const container = document.getElementById('publications-container');
-
-                // Check if there are any publications (more than just the header)
-                if (rows.length <= 1) {
-                    container.innerHTML = '<p>I\'m working on some publications. They will be here as soon as they are published.</p>';
-                    return;
-                }
-
-                // Skip header row and create cards for each data row
-                rows.slice(1).forEach(row => {
-                    if (row.length >= 8) {
-                        const [title, imagePath, authors, text, journal, page, year, link] = row;
-                        const card = createPublicationCard(title, imagePath, authors, text, journal, page, year, link);
-                        container.appendChild(card);
-                    }
-                });
-            } catch (error) {
-                console.error('Error loading publications CSV:', error);
-                document.getElementById('publications-container').innerHTML =
-                    '<p>Unable to load publications at this time.</p>';
-            }
-        }
-
-        function parseCSV(text) {
-            const rows = [];
-            let currentRow = [];
-            let currentCell = '';
-            let insideQuotes = false;
-
-            for (let i = 0; i < text.length; i++) {
-                const char = text[i];
-                const nextChar = text[i + 1];
-
-                if (char === '"') {
-                    if (insideQuotes && nextChar === '"') {
-                        currentCell += '"';
-                        i++;
-                    } else {
-                        insideQuotes = !insideQuotes;
-                    }
-                } else if (char === ',' && !insideQuotes) {
-                    currentRow.push(currentCell.trim());
-                    currentCell = '';
-                } else if ((char === '\n' || char === '\r') && !insideQuotes) {
-                    if (currentCell || currentRow.length > 0) {
-                        currentRow.push(currentCell.trim());
-                        if (currentRow.some(cell => cell.length > 0)) {
-                            rows.push(currentRow);
-                        }
-                        currentRow = [];
-                        currentCell = '';
-                    }
-                    if (char === '\r' && nextChar === '\n') {
-                        i++;
-                    }
-                } else {
-                    currentCell += char;
-                }
-            }
-
-            if (currentCell || currentRow.length > 0) {
-                currentRow.push(currentCell.trim());
-                if (currentRow.some(cell => cell.length > 0)) {
-                    rows.push(currentRow);
-                }
-            }
-
-            return rows;
-        }
-
-        function createPublicationCard(title, imagePath, authors, text, journal, page, year, link) {
-            const cardLink = document.createElement('a');
-            cardLink.href = link;
-            cardLink.target = '_blank';
-            cardLink.rel = 'noopener noreferrer';
-            cardLink.className = 'publication-card-link';
-
-            const card = document.createElement('div');
-            card.className = 'publication-card card';
-
-            const imageHtml = imagePath ? `<img src="${imagePath}" alt="${title}" class="publication-image">` : '';
-
-            card.innerHTML = `
-                <div class="publication-content">
-                    <h3>${title}</h3>
-                    <p class="publication-authors"><strong>Authors:</strong> ${authors}</p>
-                    <p>${text}</p>
-                    <div class="publication-details">
-                        <p><strong>Journal:</strong> ${journal}</p>
-                        <p><strong>Pages:</strong> ${page}</p>
-                        <p><strong>Year:</strong> ${year}</p>
-                    </div>
-                </div>
-                ${imageHtml}
-            `;
-
-            cardLink.appendChild(card);
-            return cardLink;
-        }
-
-        // Navigation toggle
-        (function () {
-            const navToggle = document.querySelector('.nav-toggle');
-            const navList = document.querySelector('.main-nav ul');
-            if (!navToggle || !navList) return;
-            function updateNavDisplay() {
-                if (window.innerWidth > 700) {
-                    navList.style.display = '';
-                    navList.style.flexDirection = '';
-                    navToggle.setAttribute('aria-expanded', 'false');
-                } else {
-                    const expanded = navToggle.getAttribute('aria-expanded') === 'true';
-                    navList.style.display = expanded ? 'flex' : 'none';
-                    navList.style.flexDirection = 'column';
-                }
-            }
-            navToggle.addEventListener('click', function () {
-                const expanded = this.getAttribute('aria-expanded') === 'true';
-                this.setAttribute('aria-expanded', String(!expanded));
-                updateNavDisplay();
-            });
-            window.addEventListener('resize', updateNavDisplay);
-            updateNavDisplay();
-        })();
-
-        // Load conference papers from CSV
-        async function loadConferencePapersFromCSV() {
-            try {
-                const response = await fetch('data/conference_papers.csv');
-                const csvText = await response.text();
-                const rows = parseCSV(csvText);
-                const conferenceSection = document.getElementById('conference-section');
-                const container = document.getElementById('conference-publications-container');
-
-                // Check if there are any conference papers (more than just the header)
-                if (rows.length <= 1) {
-                    // Don't display anything if empty
-                    conferenceSection.style.display = 'none';
-                    return;
-                }
-
-                // Show section if there is data
-                conferenceSection.style.display = 'block';
-
-                // Skip header row and create cards for each data row
-                rows.slice(1).forEach(row => {
-                    if (row.length >= 8) {
-                        const [title, imagePath, authors, text, conference, date, year, link] = row;
-                        const card = createConferencePaperCard(title, imagePath, authors, text, conference, date, year, link);
-                        container.appendChild(card);
-                    }
-                });
-            } catch (error) {
-                console.error('Error loading conference papers CSV:', error);
-                document.getElementById('conference-section').style.display = 'none';
-            }
-        }
-
-        function createConferencePaperCard(title, imagePath, authors, text, conference, date, year, link) {
-            const cardLink = document.createElement('a');
-            cardLink.href = link;
-            cardLink.target = '_blank';
-            cardLink.rel = 'noopener noreferrer';
-            cardLink.className = 'publication-card-link';
-
-            const card = document.createElement('div');
-            card.className = 'publication-card card';
-
-            const imageHtml = imagePath ? `<img src="${imagePath}" alt="${title}" class="publication-image">` : '';
-
-            card.innerHTML = `
-                <div class="publication-content">
-                    <h3>${title}</h3>
-                    <p class="publication-authors"><strong>Authors:</strong> ${authors}</p>
-                    <p>${text}</p>
-                    <div class="publication-details">
-                        <p><strong>Conference:</strong> ${conference}</p>
-                        <p><strong>Date:</strong> ${date}</p>
-                        <p><strong>Year:</strong> ${year}</p>
-                    </div>
-                </div>
-                ${imageHtml}
-            `;
-
-            cardLink.appendChild(card);
-            return cardLink;
-        }
-
-        // Load publications when page loads
-        document.addEventListener('DOMContentLoaded', function () {
-            loadPublicationsFromCSV();
-            loadConferencePapersFromCSV();
-        });
-    </script>
 </body>
 
 </html>
