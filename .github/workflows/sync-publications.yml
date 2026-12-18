@@ -1,0 +1,84 @@
+name: Sync publications
+
+# Pulls your papers from Google Scholar (+ OpenAlex via ORCID) into
+# data/publications.json. If ANTHROPIC_API_KEY is set, a Claude agent then
+# tidies the newly added entries before they are published.
+#
+# Setup (Settings → Secrets and variables → Actions):
+#   Variables:  SCHOLAR_ID  = optional, defaults to uiZAGXYAAAAJ (your profile)
+#               ORCID       = optional, defaults to the iD on the site
+#   Secrets:    ANTHROPIC_API_KEY = optional, enables the agent clean-up step
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # every Monday 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write # used by claude-code-action to authenticate
+
+concurrency:
+  group: site-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      HAS_ANTHROPIC: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Fetch publications
+        id: sync
+        env:
+          SCHOLAR_ID: ${{ vars.SCHOLAR_ID || 'uiZAGXYAAAAJ' }}
+          ORCID: ${{ vars.ORCID || '0009-0008-2261-8430' }}
+        run: python scripts/sync_publications.py
+
+      - name: Agent clean-up of new papers
+        if: steps.sync.outputs.added != '0' && steps.sync.outputs.added != '' && env.HAS_ANTHROPIC == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            You maintain data/publications.json for an academic personal website.
+            A sync just added these entries (by "id"): ${{ steps.sync.outputs.added_ids }}
+
+            For ONLY those new entries, edit data/publications.json so that:
+            - "title" is clean plain text (no HTML, no trailing periods, no "PREPRINT:" prefix).
+            - "authors" is a list of full names; keep the original order.
+            - "venue" is the proper journal/conference name (e.g. "Computers & Chemical Engineering",
+              "ESCAPE36"), and "type" is one of journal | conference | preprint | other.
+            - "abstract" is plain text. Do not invent an abstract if none is present.
+            - If a new entry is the same paper as an existing one (e.g. a preprint and its published
+              version), keep the published one and set "hidden": true on the other.
+            Do not change any other entry, do not edit any other file, and keep the JSON valid
+            with 2-space indentation.
+          claude_args: |
+            --allowedTools Read,Edit
+            --permission-mode default
+            --max-turns 15
+
+      - name: Validate JSON
+        run: python -c "import json; json.load(open('data/publications.json'))"
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- data/; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/publications.json
+          git commit -m "chore: sync publications (${{ steps.sync.outputs.added || 0 }} new)"
+          git push
