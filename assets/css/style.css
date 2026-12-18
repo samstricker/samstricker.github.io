@@ -899,9 +899,8 @@ p {
 
 /* toolbar */
 .toolbar {
-	position: sticky;
-	top: calc(var(--header-h) + 8px);
-	z-index: 20;
+	position: relative;
+	z-index: 1;
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -909,9 +908,7 @@ p {
 	padding: 12px;
 	margin-bottom: 32px;
 	border-radius: var(--radius);
-	background: rgba(255, 255, 255, 0.88);
-	backdrop-filter: blur(12px);
-	-webkit-backdrop-filter: blur(12px);
+	background: #fff;
 	border: 1px solid var(--border);
 	box-shadow: var(--shadow-sm);
 }
@@ -2026,4 +2023,16 @@ svg.egg:focus-visible {
 	border: 0;
 	border-right: 1px solid rgba(200, 224, 107, 0.35);
 	border-bottom: 1px solid rgba(200, 224, 107, 0.35);
+}
+
+/* link to the preprint of a published paper */
+.pub-preprint {
+	color: var(--green-600);
+	font-style: normal;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.pub-preprint:hover {
+	color: var(--green-700, var(--green-600));
 }

@@ -155,6 +155,11 @@
 			? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>`
 			: esc(p.title);
 		const venue = [p.venue, p.year].filter(Boolean).join(' · ');
+		// Published papers that started on arXiv etc. keep a small link to the preprint.
+		const preprintUrl = p.type !== 'preprint' && safeUrl(p.preprint_url || (p.preprint_doi ? `https://doi.org/${p.preprint_doi}` : ''));
+		const preprint = preprintUrl
+			? `${venue ? ' · ' : ''}<a class="pub-preprint" href="${esc(preprintUrl)}" target="_blank" rel="noopener noreferrer">Preprint</a>`
+			: '';
 		const cites =
 			p.citations > 0 ? `<span class="chip chip-neutral">${p.citations} citation${p.citations === 1 ? '' : 's'}</span>` : '';
 		const abstract = p.abstract
@@ -173,7 +178,7 @@
 					</div>
 					<h3>${title}</h3>
 					<p class="pub-authors">${formatAuthors(p.authors)}</p>
-					${venue ? `<p class="pub-venue">${esc(venue)}</p>` : ''}
+					${venue || preprint ? `<p class="pub-venue">${esc(venue)}${preprint}</p>` : ''}
 					${abstract}
 				</div>
 				<div class="pub-actions">${action}</div>
