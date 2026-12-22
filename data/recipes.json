@@ -1,0 +1,22 @@
+[
+  {
+    "id": "pub-vanilla-ice-cream",
+    "title": "Vanilla bean ice cream",
+    "visibility": "public",
+    "category": "Desserts",
+    "tags": [
+      "vanilla",
+      "dessert",
+      "ice cream",
+      "make-ahead"
+    ],
+    "servings": 6,
+    "time": 45,
+    "description": "Classic custard-style ice cream where real vanilla (and its vanillin) takes centre stage. Sample recipe: replace or delete me.",
+    "ingredients": "## Custard\n500 ml double cream\n250 ml whole milk\n1 vanilla pod\n5 egg yolks\n120 g sugar\n1 pinch salt\n## To finish\n1 tsp vanilla extract",
+    "steps": "Split the vanilla pod lengthways, scrape out the seeds and add both pod and seeds to the cream and milk. Heat gently until steaming, then leave to infuse for 20 minutes.\nWhisk the egg yolks, sugar and salt until pale.\nReheat the cream, then slowly pour it over the yolks while whisking.\nReturn to the pan and cook on low heat, stirring, until it coats the back of a spoon (about 80 °C). Do not boil.\nStrain, stir in the vanilla extract and chill fully, ideally overnight.\nChurn in an ice cream machine, then freeze for at least 2 hours.",
+    "notes": "No machine: freeze in a tub and stir hard every 40 minutes for 3 hours. Vanilla pods give the best flavour; extract alone works in a pinch.",
+    "source": "",
+    "updated": "2026-12-22"
+  }
+]

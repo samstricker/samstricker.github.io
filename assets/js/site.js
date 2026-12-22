@@ -350,7 +350,8 @@
 			title: 'Vanillin',
 			sub: 'C₈H₈O₃ · 4-hydroxy-3-methoxybenzaldehyde',
 			text: 'The main flavour and aroma compound of vanilla, found in ice cream, baking and perfumes.',
-			fact: 'Less than 1% of the world’s vanillin comes from vanilla beans. Most is made synthetically, some of it from lignin in wood pulp.'
+			fact: 'Less than 1% of the world’s vanillin comes from vanilla beans. Most is made synthetically, some of it from lignin in wood pulp.',
+			link: { href: 'recipes.html', label: 'Psst… the recipes are over here →' }
 		},
 		paracetamol: {
 			kind: 'Molecule',
@@ -466,7 +467,8 @@
 				<h3>${esc(info.title)}</h3>
 				<p class="egg-sub">${esc(info.sub)}</p>
 				<p>${esc(info.text)}</p>
-				<p class="egg-fact"><strong>Fun fact</strong>${esc(info.fact)}</p>`;
+				<p class="egg-fact"><strong>Fun fact</strong>${esc(info.fact)}</p>
+				${info.link && !location.pathname.endsWith('/' + info.link.href) ? `<a class="egg-link" href="${esc(info.link.href)}">${esc(info.link.label)}</a>` : ''}`;
 			document.body.appendChild(card);
 			const r = svg.getBoundingClientRect();
 			const w = card.offsetWidth;

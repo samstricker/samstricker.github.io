@@ -1741,11 +1741,11 @@ p {
 .hero-art {
 	position: absolute;
 	inset: var(--header-h) 0 0 auto;
-	width: min(52%, 620px);
+	width: min(60%, 760px);
 	display: flex;
 	align-items: center;
 	justify-content: flex-end;
-	gap: 28px;
+	gap: 40px;
 	padding-right: max(24px, calc((100vw - var(--container)) / 2 + 8px));
 	color: var(--lime);
 	pointer-events: none;
@@ -1758,15 +1758,25 @@ p {
 }
 
 .hero-art .art-mol {
-	width: 190px;
+	width: 250px;
 	opacity: 0.42;
 	animation: drift 15s ease-in-out infinite alternate;
 }
 
 .hero-art .art-reactor {
-	width: 170px;
-	max-height: 260px;
+	width: 240px;
+	max-height: 380px;
 	opacity: 0.32;
+}
+
+@media (max-width: 1180px) {
+	.hero-art .art-mol {
+		width: 210px;
+	}
+
+	.hero-art .art-reactor {
+		width: 180px;
+	}
 }
 
 @media (max-width: 1024px) {
@@ -2035,4 +2045,42 @@ svg.egg:focus-visible {
 
 .pub-preprint:hover {
 	color: var(--green-700, var(--green-600));
+}
+
+/* taller hero on pages with line art, so the bigger drawings fit under the nav */
+@media (min-width: 861px) {
+	.page-hero:has(.hero-art) {
+		min-height: 500px;
+		display: flex;
+		align-items: center;
+		padding-top: calc(var(--header-h) + 40px);
+		padding-bottom: 40px;
+	}
+
+	.page-hero:has(.hero-art) > .container {
+		width: 100%;
+	}
+
+	.page-hero:has(.hero-art) .container > p {
+		max-width: min(30rem, 100%);
+	}
+
+	.hero-art {
+		inset: calc(var(--header-h) + 8px) 0 16px auto;
+	}
+}
+
+/* link inside an easter egg card */
+.egg-link {
+	display: inline-block;
+	margin-top: 10px;
+	font-size: 0.8rem;
+	color: var(--on-dark-muted);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.egg-link:hover,
+.egg-link:focus-visible {
+	color: var(--lime);
 }

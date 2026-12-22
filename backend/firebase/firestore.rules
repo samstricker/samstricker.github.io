@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Signed-in users can read private recipes and write. Everyone else sees public recipes only.
+    function isOwner() {
+      // sign-up is disabled, so only users you add in the Firebase console can sign in
+      return request.auth != null;
+    }
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /ratings/{rid} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && rid == request.resource.data.recipe + '__' + request.auth.uid
+        && request.resource.data.value is int
+        && request.resource.data.value >= 1 && request.resource.data.value <= 5;
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+    match /shopping/{id} {
+      allow read, write: if isOwner();
+    }
+    match /recipes/{id} {
+      allow read: if resource.data.visibility == 'public' || isOwner();
+      allow write: if isOwner();
+    }
+  }
+}
